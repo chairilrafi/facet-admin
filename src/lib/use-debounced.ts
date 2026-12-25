@@ -1,0 +1,11 @@
+import * as React from "react";
+
+/** Nilai yang tertunda `delay` ms setelah perubahan terakhir. */
+export function useDebounced<T>(value: T, delay = 300): T {
+  const [debounced, setDebounced] = React.useState(value);
+  React.useEffect(() => {
+    const id = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(id);
+  }, [value, delay]);
+  return debounced;
+}

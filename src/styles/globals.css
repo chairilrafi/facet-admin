@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+
+@import "./tokens.css";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted-fg);
+  --color-hairline: var(--hairline-c);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-inverse: var(--inverse-bg);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-primary: var(--on-primary);
+  --color-control: var(--control-bg);
+
+  --radius-card: var(--card-radius);
+  --radius-control: var(--control-radius);
+  --radius-bezel: var(--bezel-radius);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-soft: var(--ease-out-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--hairline-c);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--control-radius);
+  }
+
+  ::selection {
+    background: var(--facet-200);
+    color: var(--facet-900);
+  }
+}
+
+@layer utilities {
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Label UI — sans, sentence case, tanpa tracking lebar.
+     Monospace uppercase BUKAN untuk label antarmuka: nuansanya struk/invoice.
+     Monospace hanya untuk nilai mesin (token, ID, hex, JSON) via `font-mono`. */
+  .meta-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted-fg);
+  }
+
+  .bezel {
+    padding: var(--bezel-pad);
+    border-radius: calc(var(--card-radius) + var(--bezel-pad));
+    background: var(--shell-bg);
+    box-shadow:
+      var(--shadow-inset-hi),
+      0 0 0 1px var(--hairline-c),
+      var(--shadow-ambient);
+  }
+
+  .bezel-core {
+    height: 100%;
+    border-radius: var(--bezel-radius);
+    background: var(--elevated);
+  }
+
+  .prism-band {
+    height: 3px;
+    border-radius: var(--pill-radius);
+    background: linear-gradient(
+      90deg,
+      var(--facet-800),
+      var(--facet-600) 38%,
+      var(--facet-300) 68%,
+      var(--facet-100) 100%
+    );
+  }
+
+  /* Garis rhythm tipis 1px — kalibrasi grid */
+  .rhythm-lines {
+    background-image: linear-gradient(to right, var(--rhythm-line) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  /* Jaring segitiga facet sangat samar */
+  .facet-mesh {
+    background-image:
+      linear-gradient(
+        30deg,
+        var(--mesh-line) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        var(--mesh-line) 87.5%
+      ),
+      linear-gradient(
+        150deg,
+        var(--mesh-line) 12%,
+        transparent 12.5%,
+        transparent 87%,
+        var(--mesh-line) 87.5%
+      );
+    background-size: 48px 84px;
+  }
+
+  /* Satu pita refraksi ter-clip */
+  .facet-band {
+    background: var(--refraction);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  /* Grain fisik — hanya pada elemen fixed pointer-events-none */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2Ij48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC43IiBudW1PY3RhdmVzPSI0IiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI24pIi8+PC9zdmc+");
+    background-size: 256px 256px;
+  }
+
+  /* Entry reveal — transform + opacity saja, sekali jalan saat mount */
+  .rise {
+    animation: rise-in 820ms var(--ease-out-soft) both;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Sidebar rail link — state aktif datang dari kelas `.active` TanStack Router.
+     Aktif = pill bertint facet + chip ikon bertint. Tanpa bar/notch: penanda
+     cukup dari tint + bobot teks + chip ikon, jadi tetap tenang. */
+  .app-rail-link {
+    transition:
+      background-color var(--dur-base) var(--ease-out-soft),
+      color var(--dur-base) var(--ease-out-soft);
+  }
+  .app-rail-link:hover {
+    background: var(--rail-hover-bg);
+    color: var(--rail-fg);
+  }
+  .app-rail-link.active {
+    background: var(--rail-active-bg);
+    color: var(--rail-active-fg);
+    font-weight: 500;
+  }
+  .app-rail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    opacity: 0.75;
+    transition:
+      color var(--dur-base) var(--ease-out-soft),
+      background-color var(--dur-base) var(--ease-out-soft),
+      opacity var(--dur-base) var(--ease-out-soft);
+  }
+  .app-rail-link:hover .app-rail-icon {
+    opacity: 1;
+  }
+  .app-rail-link.active .app-rail-icon {
+    background: var(--rail-icon-active-bg);
+    color: var(--rail-active-fg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

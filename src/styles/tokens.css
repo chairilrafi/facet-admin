@@ -1,0 +1,278 @@
+/* ============================================================
+   Facet tokens — 3 layers: primitive → semantic → component
+   Sumber: facet-ui/DESIGN.md (Crystal Precision / Facet)
+   Komponen TIDAK BOLEH memakai hex mentah.
+   ============================================================ */
+
+:root {
+  /* ---------- 1. PRIMITIVE ---------- */
+  --facet-100: #dbe6ff;
+  --facet-200: #b9cdff;
+  --facet-300: #8ab0ff;
+  --facet-400: #4f7df0;
+  --facet-500: #2f5fe0;
+  --facet-600: #1d4ed8;
+  --facet-700: #183fae;
+  --facet-800: #12275c;
+  --facet-900: #0a1533;
+  --prism-100: #eaf1ff;
+
+  --paper: #f7f9fc;
+  --surface: #eef2f8;
+  --hairline: #e4e9f2;
+
+  /* ---------- 2. SEMANTIC (light) ---------- */
+  --bg: var(--paper);
+  --elevated: #ffffff;
+  --shell-from: #ffffff;
+  --shell-to: #f0f4fa;
+  --fg: var(--facet-900);
+  --muted-fg: #6b7a99;
+  --hairline-c: var(--hairline);
+  --hairline-soft: #eef2f8;
+  --primary: var(--facet-600);
+  --primary-hover: var(--facet-700);
+  --accent: var(--facet-400);
+  --inverse-bg: var(--facet-900);
+  --on-inverse: #ffffff;
+  --on-primary: #ffffff;
+
+  --status-ok-bg: #e7f6ec;
+  --status-ok-fg: #166534;
+  --status-warn-bg: #fff5e6;
+  --status-warn-fg: #9a5b06;
+  --status-info-bg: #dbe6ff;
+  --status-info-fg: var(--facet-800);
+  --status-danger-bg: #fee2e2;
+  --status-danger-fg: #991b1b;
+  --status-neutral-bg: var(--surface);
+  --status-neutral-fg: #5c6b86;
+
+  --chart-1: var(--facet-600);
+  --chart-2: var(--facet-400);
+  --chart-3: var(--facet-300);
+  --chart-4: var(--facet-200);
+  --chart-grid: var(--hairline-soft);
+  --chart-axis: #8a97ad;
+
+  /* Rail (sidebar) — permukaan putih bersih, dipisah hairline dari kanvas.
+     Item aktif = tint facet lembut + teks facet pekat + bar aksen kiri;
+     sengaja TIDAK memakai `--primary` solid agar tidak berebut dengan
+     aksi primer halaman (DESIGN.md §7). */
+  --rail-from: #ffffff;
+  --rail-to: #ffffff;
+  --rail-fg: var(--facet-900);
+  --rail-muted: #64748f;
+  --rail-hover-bg: #f1f4fa;
+  /* Alpha eksplisit dari --facet-500 (47 95 224), bukan color-mix: Lightning
+     CSS menyintesis fallback color-mix ke warna pertama (solid facet-500),
+     yang membuat teks --facet-700 tak terbaca. Alpha rgb aman di semua browser. */
+  --rail-active-bg: rgb(47 95 224 / 0.09);
+  --rail-active-fg: var(--facet-700);
+  --rail-icon-active-bg: rgb(47 95 224 / 0.14);
+  --rail-panel-bg: var(--surface);
+  --rail-panel-ring: rgb(18 39 92 / 0.07);
+  --rail-hairline: var(--hairline);
+  --rail-sheen: none;
+
+  /* ---------- 3. COMPONENT ---------- */
+  --card-radius: 16px;
+  --control-radius: 12px;
+  --pill-radius: 9999px;
+  --bezel-pad: 2px;
+  --bezel-radius: calc(var(--card-radius) - var(--bezel-pad));
+
+  --shadow-ambient: 0 1px 2px rgb(10 21 51 / 0.04), 0 8px 20px -16px rgb(10 21 51 / 0.14);
+  --shadow-ambient-strong: 0 20px 48px -28px rgb(10 21 51 / 0.28);
+  --shadow-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.55);
+  --shell-bg: linear-gradient(180deg, var(--shell-from), var(--shell-to));
+
+  --control-border: var(--hairline-c);
+  --control-bg: #ffffff;
+  --focus-ring: 0 0 0 3px rgb(79 125 240 / 0.28);
+
+  /* Permukaan auth — panel brand gelap + kanvas kalibrasi + grain */
+  --grain-opacity: 0.035;
+  /* Bahasa facet: kalibrasi grid, jaring segitiga, garis kristal (facet-ui DESIGN.md §5) */
+  --rhythm-line: color-mix(in srgb, var(--facet-800) 7%, transparent);
+  --mesh-line: color-mix(in srgb, var(--facet-800) 5%, transparent);
+  --crystal-line: color-mix(in srgb, var(--facet-700) 18%, transparent);
+  --crystal-fill: color-mix(in srgb, var(--facet-400) 7%, transparent);
+  /* Satu pita refraksi ter-clip — bukan orb/halo */
+  --refraction: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgb(234 241 255 / 0.16) 30%,
+    rgb(219 230 255 / 0.22) 47%,
+    rgb(138 176 255 / 0.13) 63%,
+    transparent 86%
+  );
+  --auth-panel-from: #12275c;
+  --auth-panel-to: #0a1533;
+  --auth-panel-fg: #eef3ff;
+  --auth-panel-muted: #a9bade;
+  --auth-panel-hairline: rgb(255 255 255 / 0.1);
+
+  /* Motion — custom easing, no linear/ease-in-out defaults */
+  --ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+
+  color-scheme: light;
+}
+
+/* ---------- DARK ---------- */
+[data-theme="dark"] {
+  --bg: #0b0e14;
+  --elevated: #111620;
+  --shell-from: rgb(255 255 255 / 0.04);
+  --shell-to: rgb(255 255 255 / 0.015);
+  --fg: #eef1f6;
+  --muted-fg: #8d97ab;
+  --hairline-c: rgb(255 255 255 / 0.065);
+  --hairline-soft: rgb(255 255 255 / 0.045);
+  --primary: var(--facet-400);
+  --primary-hover: #6d95f6;
+  --accent: var(--facet-300);
+  --inverse-bg: #080a0f;
+  --on-inverse: #eef1f6;
+  --on-primary: #ffffff;
+
+  --status-ok-bg: rgb(52 199 89 / 0.15);
+  --status-ok-fg: #7fe0a2;
+  --status-warn-bg: rgb(255 159 10 / 0.15);
+  --status-warn-fg: #ffc46b;
+  --status-info-bg: rgb(79 125 240 / 0.2);
+  --status-info-fg: #adc6ff;
+  --status-danger-bg: rgb(255 69 58 / 0.16);
+  --status-danger-fg: #ff9d94;
+  --status-neutral-bg: rgb(255 255 255 / 0.07);
+  --status-neutral-fg: #a4aec2;
+
+  --chart-1: var(--facet-300);
+  --chart-2: var(--facet-400);
+  --chart-3: var(--facet-500);
+  --chart-4: var(--facet-600);
+  --chart-grid: rgb(255 255 255 / 0.06);
+  --chart-axis: #7a8499;
+
+  /* Rail (sidebar) — di mode gelap jadi soft charcoal terangkat, bukan navy pekat. */
+  --rail-from: #0f131b;
+  --rail-to: #0c1017;
+  --rail-fg: #eef1f6;
+  --rail-muted: #8d97ab;
+  --rail-hover-bg: rgb(255 255 255 / 0.06);
+  --rail-active-bg: rgb(79 125 240 / 0.16);
+  --rail-active-fg: #ffffff;
+  --rail-icon-active-bg: rgb(79 125 240 / 0.22);
+  --rail-panel-bg: rgb(255 255 255 / 0.045);
+  --rail-panel-ring: rgb(255 255 255 / 0.08);
+  --rail-hairline: rgb(255 255 255 / 0.07);
+  --rail-sheen: linear-gradient(115deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 36%);
+
+  --shadow-ambient: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 24px -18px rgb(0 0 0 / 0.5);
+  --shadow-ambient-strong: 0 22px 56px -30px rgb(0 0 0 / 0.65);
+  --shadow-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.04);
+
+  --control-bg: #151b27;
+  --focus-ring: 0 0 0 3px rgb(138 176 255 / 0.3);
+
+  --grain-opacity: 0.06;
+  --rhythm-line: rgb(255 255 255 / 0.045);
+  --mesh-line: rgb(255 255 255 / 0.035);
+  --crystal-line: rgb(138 176 255 / 0.22);
+  --crystal-fill: rgb(138 176 255 / 0.07);
+  --refraction: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgb(234 241 255 / 0.1) 30%,
+    rgb(219 230 255 / 0.16) 47%,
+    rgb(138 176 255 / 0.1) 63%,
+    transparent 86%
+  );
+  --auth-panel-from: #0f1e44;
+  --auth-panel-to: #081128;
+  --auth-panel-fg: #f2f6ff;
+  --auth-panel-muted: #9fb1d6;
+  --auth-panel-hairline: rgb(255 255 255 / 0.1);
+
+  color-scheme: dark;
+}
+
+/* Fallback bila atribut belum sempat diset oleh skrip inline */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e14;
+    --elevated: #111620;
+    --shell-from: rgb(255 255 255 / 0.04);
+    --shell-to: rgb(255 255 255 / 0.015);
+    --fg: #eef1f6;
+    --muted-fg: #8d97ab;
+    --hairline-c: rgb(255 255 255 / 0.065);
+    --hairline-soft: rgb(255 255 255 / 0.045);
+    --primary: var(--facet-400);
+    --primary-hover: #6d95f6;
+    --accent: var(--facet-300);
+    --inverse-bg: #080a0f;
+    --on-inverse: #eef1f6;
+
+    --status-ok-bg: rgb(52 199 89 / 0.15);
+    --status-ok-fg: #7fe0a2;
+    --status-warn-bg: rgb(255 159 10 / 0.15);
+    --status-warn-fg: #ffc46b;
+    --status-info-bg: rgb(79 125 240 / 0.2);
+    --status-info-fg: #adc6ff;
+    --status-danger-bg: rgb(255 69 58 / 0.16);
+    --status-danger-fg: #ff9d94;
+    --status-neutral-bg: rgb(255 255 255 / 0.07);
+    --status-neutral-fg: #a4aec2;
+
+    --chart-1: var(--facet-300);
+    --chart-2: var(--facet-400);
+    --chart-3: var(--facet-500);
+    --chart-4: var(--facet-600);
+    --chart-grid: rgb(255 255 255 / 0.06);
+    --chart-axis: #7a8499;
+
+    --shadow-ambient: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 24px -18px rgb(0 0 0 / 0.5);
+    --shadow-ambient-strong: 0 22px 56px -30px rgb(0 0 0 / 0.65);
+    --shadow-inset-hi: inset 0 1px 0 rgb(255 255 255 / 0.04);
+    --control-bg: #151b27;
+    --focus-ring: 0 0 0 3px rgb(138 176 255 / 0.3);
+
+    --grain-opacity: 0.06;
+    --rhythm-line: rgb(255 255 255 / 0.045);
+    --mesh-line: rgb(255 255 255 / 0.035);
+    --crystal-line: rgb(138 176 255 / 0.22);
+    --crystal-fill: rgb(138 176 255 / 0.07);
+    --refraction: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgb(234 241 255 / 0.1) 30%,
+      rgb(219 230 255 / 0.16) 47%,
+      rgb(138 176 255 / 0.1) 63%,
+      transparent 86%
+    );
+    --auth-panel-from: #0f1e44;
+    --auth-panel-to: #081128;
+    --auth-panel-fg: #f2f6ff;
+    --auth-panel-muted: #9fb1d6;
+    --auth-panel-hairline: rgb(255 255 255 / 0.1);
+
+    --rail-from: #0f131b;
+    --rail-to: #0c1017;
+    --rail-fg: #eef1f6;
+    --rail-muted: #8d97ab;
+    --rail-hover-bg: rgb(255 255 255 / 0.06);
+    --rail-active-bg: rgb(79 125 240 / 0.16);
+    --rail-active-fg: #ffffff;
+    --rail-icon-active-bg: rgb(79 125 240 / 0.22);
+    --rail-panel-bg: rgb(255 255 255 / 0.045);
+    --rail-panel-ring: rgb(255 255 255 / 0.08);
+    --rail-hairline: rgb(255 255 255 / 0.07);
+    --rail-sheen: linear-gradient(115deg, rgb(255 255 255 / 0.05) 0%, rgb(255 255 255 / 0) 36%);
+    color-scheme: dark;
+  }
+}
